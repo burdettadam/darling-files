@@ -10,6 +10,9 @@ install(
 	DESTINATION libexec/darling
 	PATTERN "Makefile" EXCLUDE
 	PATTERN "*.iPhone" EXCLUDE
+	# The desktop Makefile selects hierarchy, hierarchy.not_sim and
+	# hierarchy.osx. None install these homes or the iOS diagnostic tree.
+	REGEX "/private/var/(mobile|frontrow|db/sysdiagnose)$" EXCLUDE
 )
 install(
 	DIRECTORY System
